@@ -1,0 +1,15 @@
+**/.DS_Store
+**/target/
+**/.classpath
+**/.project
+**/.settings
+/.clover/
+/.springBeans
+**/.idea
+**/*.iml
+**/*.swp
+**/*.log
+**/*.jfr
+.vscode
+.mvn/wrapper/**
+

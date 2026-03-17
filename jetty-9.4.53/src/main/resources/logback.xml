@@ -1,0 +1,21 @@
+<configuration debug="false">
+    <!-- not all tests use spring, so can't use spring properties. -->
+
+    <property name="ROOT_LOGGING_LEVEL" value="debug"/>
+
+    <property name="COLOR_LOGGING" value="true"/>
+
+    <!-- logging for local development -->
+    <appender name="console-color" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%date{mm:ss.SSS} [%-10.10thread] [%X{subject},%X{organizationId}] %highlight(%-4level) %cyan(%30.30logger{10}) : %message : %gray(%.-300mdc) %n
+            </pattern>
+        </encoder>
+        <immediateFlush>true</immediateFlush>
+    </appender>
+
+    <root level="${ROOT_LOGGING_LEVEL}">
+        <appender-ref ref="console-color"/>
+    </root>
+    <shutdownHook class="ch.qos.logback.core.hook.DelayingShutdownHook"/>
+</configuration>
